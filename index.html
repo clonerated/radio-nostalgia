@@ -469,7 +469,7 @@ function nowPlaying(){let k=false,a='',t='';
 async function poll(){if(CFG.file){R.soon=Date.now()+skew<CFG.epoch*1000;if(R.soon){R.online=false;R.state='';status();nowPlaying();clearTimeout(R.go);R.go=setTimeout(poll,Math.min(CFG.epoch*1000-Date.now()-skew+200,10000));
   try{const d=Date.parse((await fetch(CFG.file,{method:'HEAD',cache:'no-store'})).headers.get('date'));if(d)skew=d+500-Date.now()}catch(e){}return}
  try{const r=await fetch(CFG.file,{method:'HEAD',cache:'no-store'});R.online=r.ok;const d=Date.parse(r.headers.get('date'));if(d)skew=d+500-Date.now()}catch(e){R.online=false}
-  R.pos=0;if(R.state==='checking')R.state='';status();nowPlaying();seekLive();return}
+  R.pos=0;if(R.state==='checking')R.state='';status();nowPlaying();seekLive();autoPlay();return}
  if(!CFG.nowplaying){R.online=false;R.state=R.want?'retry':'';status();return}
  try{const t0=performance.now(),j=await (await fetch(CFG.nowplaying,{cache:'no-store',signal:AbortSignal.timeout(6000)})).json();
   R.online=j.is_online===true;const e=j.now_playing&&j.now_playing.elapsed;
@@ -477,22 +477,29 @@ async function poll(){if(CFG.file){R.soon=Date.now()+skew<CFG.epoch*1000;if(R.so
  if(R.state==='checking')R.state='';status();nowPlaying()}
 function connect(){clearTimeout(R.timer);const a=R.audio;if(CFG.file)return load(partAt(liveAt()));a.src=CFG.stream+(CFG.stream.includes('?')?'&':'?')+'t='+Date.now();a.muted=R.muted;
  play()}
-function play(){const a=R.audio;a.muted=R.muted;a.play().catch(e=>{if(e.name==='NotAllowedError'){R.want=false;$('#rmsg').textContent='Toca TUNE IN para escuchar.';status()}})}
+function play(){const a=R.audio;a.muted=R.muted;a.play().catch(e=>{if(e.name==='NotAllowedError'&&R.audio===a){clearTimeout(R.timer);a.onplaying=a.onerror=a.onended=a.onwaiting=a.onpause=a.onloadedmetadata=null;R.audio=null;R.want=false;R.state='';$('#rmsg').textContent='Toca la pantalla para escuchar.';status()}})}
 function load(i){const a=R.audio,x=PARTS[R.i=i];let t=liveAt()-x.start;if(t<0||t>=x.dur-.2)t=0;a.src=x.file+'#t='+t.toFixed(1);a.onloadedmetadata=seekLive;play()}
 function again(){if(!R.want||R.hold)return;R.state='retry';status();clearTimeout(R.timer);R.timer=setTimeout(connect,Math.min(1000*2**R.retry++,15000))}
 const PAUSA='M6 4h4v16H6zM14 4h4v16h-4z',PLAY='M7 4l13 8-13 8z';
 function hold(on){R.hold=on;clearTimeout(R.timer);$('#rpi').setAttribute('d',on?PLAY:PAUSA);$('#rpause').setAttribute('aria-label',on?'Escuchar en vivo':'Pausar');
  if(on){R.audio.pause();R.state=''}else{R.state='connecting';song.pause();if(ac)ac.resume();connect()}status()}
-function tuneIn(quiet){if(R.soon||(!R.online&&!CFG.file))return;if(R.want){if(R.hold)hold(false);return}if(!quiet)clack();song.pause();R.want=true;R.state='connecting';$('#rmsg').textContent='';
+function tuneIn(quiet,solo){if(R.soon||(!R.online&&!CFG.file))return;if(R.want){if(R.hold)hold(false);return}if(!quiet)clack();song.pause();R.want=true;R.state='connecting';$('#rmsg').textContent='';
  if(!R.audio){const a=R.audio=new Audio();a.crossOrigin='anonymous';a.preload='none';a.volume=$('#rvol').value/100;
   a.onplaying=()=>{R.retry=0;R.played=true;R.state='playing';clearTimeout(R.timer);status();seekLive()};
   a.onerror=again;a.onended=()=>{if(CFG.file&&R.want&&!R.hold)load((R.i+1)%PARTS.length);else again()};a.onwaiting=()=>{if(R.hold)return;R.state=R.played?'retry':'connecting';status();clearTimeout(R.timer);R.timer=setTimeout(connect,CFG.file?20000:8000)};
   /* pausa desde auriculares o pantalla bloqueada: se respeta */
   a.onpause=()=>{if(R.want&&!R.hold&&a.paused&&!a.ended)hold(true)};
   /* en iPhone no se enruta por Web Audio para no cortar el sonido con la pantalla apagada */
-  if(!IOS)try{ac=ac||new AudioContext();const src=ac.createMediaElementSource(a);R.an=ac.createAnalyser();R.an.fftSize=1024;R.data=new Uint8Array(R.an.fftSize);src.connect(R.an);R.an.connect(ac.destination)}catch(e){}
+  if(!IOS&&!solo)try{ac=ac||new AudioContext();const src=ac.createMediaElementSource(a);R.an=ac.createAnalyser();R.an.fftSize=1024;R.data=new Uint8Array(R.an.fftSize);src.connect(R.an);R.an.connect(ac.destination)}catch(e){}
  }
  if(ac)ac.resume();status();connect()}
+/* al entrar intenta sonar sola; si el telefono bloquea el audio, arranca con el primer toque */
+let tried=false;
+function autoPlay(){if(tried||R.soon||R.want||!R.online)return;tried=true;tuneIn(true,true)}
+const TOQUE=['click','touchend','keydown'];
+function firstTouch(e){if(R.want)return TOQUE.forEach(v=>removeEventListener(v,firstTouch,true));
+ if(!e.target.closest||!e.target.closest('a'))tuneIn(true)}
+TOQUE.forEach(v=>addEventListener(v,firstTouch,true));
 $('#tune').onclick=()=>tuneIn();
 $('#rpause').onclick=()=>{clack();hold(!R.hold)};
 /* el TUNE IN de la portada va a la radio y la pone a sonar en el mismo toque */
@@ -508,7 +515,7 @@ const INK=[[66,120,255],[60,220,235],[160,90,255],[255,90,170],[110,235,160],[24
 let WW=0,WH=0,level=.12,clock=0,prev=0;
 function sizeWave(){const r=wv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;WW=wv.width=r.width*d;WH=wv.height=r.height*d}
 function loud(){if(R.an&&R.state==='playing'){R.an.getByteTimeDomainData(R.data);let q=0;for(const v of R.data)q+=(v-128)**2;return Math.min(1,Math.sqrt(q/R.data.length)/18)}
- if(IOS&&R.state==='playing'&&R.want)return .4+.2*Math.sin(clock*1.7)*Math.sin(clock*.6);return .1}
+ if((IOS||!R.an)&&R.state==='playing'&&R.want)return .4+.2*Math.sin(clock*1.7)*Math.sin(clock*.6);return .1}
 function wave(t){requestAnimationFrame(wave);if(cur!==2||!WW){prev=t;return}const dt=Math.min(.05,(t-prev)/1000);prev=t;
  const to=loud();level+=(to-level)*(to>level?.18:.05);clock+=dt*(calm?.15:.9+level*1.6);
  const m=WH/2,A=WH*.46*(.14+level*.86);wx.clearRect(0,0,WW,WH);wx.globalCompositeOperation='lighter';
