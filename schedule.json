@@ -1,0 +1,174 @@
+{
+ "program": "Transmisión 001",
+ "duration": "48:20",
+ "segments": [
+  {
+   "start": "00:00",
+   "end": "01:13",
+   "type": "id",
+   "artist": "Radio Nostalgia",
+   "title": "Welcome to RN"
+  },
+  {
+   "start": "01:15",
+   "end": "05:35",
+   "type": "music",
+   "artist": "Aventura",
+   "title": "Un Beso"
+  },
+  {
+   "start": "05:41",
+   "end": "09:39",
+   "type": "music",
+   "artist": "Jowell y Randy",
+   "title": "Que Te Vaya Bien"
+  },
+  {
+   "start": "09:41",
+   "end": "10:09",
+   "type": "commercial",
+   "artist": "Café Yaucono",
+   "title": "Comercial 1993"
+  },
+  {
+   "start": "10:15",
+   "end": "10:55",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  },
+  {
+   "start": "10:57",
+   "end": "15:27",
+   "type": "music",
+   "artist": "Aventura",
+   "title": "El Desprecio"
+  },
+  {
+   "start": "15:33",
+   "end": "19:10",
+   "type": "music",
+   "artist": "Aventura, Akon, Wisin & Yandel",
+   "title": "All Up to You"
+  },
+  {
+   "start": "19:11",
+   "end": "19:42",
+   "type": "commercial",
+   "artist": "Arroz Rico",
+   "title": "Comercial 2004"
+  },
+  {
+   "start": "19:42",
+   "end": "20:34",
+   "type": "promo",
+   "artist": "Radio Nostalgia FM",
+   "title": "EP Coming Soon"
+  },
+  {
+   "start": "20:35",
+   "end": "21:14",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  },
+  {
+   "start": "21:14",
+   "end": "24:54",
+   "type": "music",
+   "artist": "THRI GZ",
+   "title": "Chiste :’("
+  },
+  {
+   "start": "24:55",
+   "end": "25:22",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  },
+  {
+   "start": "25:23",
+   "end": "30:26",
+   "type": "music",
+   "artist": "Aventura",
+   "title": "Yo Quisiera Amarla"
+  },
+  {
+   "start": "30:29",
+   "end": "30:57",
+   "type": "commercial",
+   "artist": "Habichuelas Goya",
+   "title": "Comercial 2010"
+  },
+  {
+   "start": "31:01",
+   "end": "31:44",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  },
+  {
+   "start": "31:45",
+   "end": "35:33",
+   "type": "music",
+   "artist": "Arcángel",
+   "title": "Por Amar a Ciegas"
+  },
+  {
+   "start": "35:47",
+   "end": "39:09",
+   "type": "music",
+   "artist": "Jadiel, Arcángel",
+   "title": "Para Que Volver"
+  },
+  {
+   "start": "39:10",
+   "end": "39:30",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  },
+  {
+   "start": "39:33",
+   "end": "40:30",
+   "type": "commercial",
+   "artist": "Harris Paint",
+   "title": "Los Colores de mi Tierra"
+  },
+  {
+   "start": "40:41",
+   "end": "41:26",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  },
+  {
+   "start": "41:27",
+   "end": "45:38",
+   "type": "music",
+   "artist": "Farruko, Voltio, Arcángel",
+   "title": "Traime a Tu Amiga (Remix)"
+  },
+  {
+   "start": "45:46",
+   "end": "46:32",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  },
+  {
+   "start": "46:34",
+   "end": "47:22",
+   "type": "music",
+   "artist": "THRI GZ",
+   "title": "Como Aventura"
+  },
+  {
+   "start": "47:23",
+   "end": "48:20",
+   "type": "speech",
+   "artist": "",
+   "title": ""
+  }
+ ]
+}
