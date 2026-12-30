@@ -459,7 +459,7 @@ const PARTS=CFG.parts||[{file:CFG.file,start:0,dur:CFG.duration}];
 const partAt=p=>PARTS.reduce((k,x,i)=>p>=x.start?i:k,0);
 function seekLive(){const a=R.audio;if(!CFG.file||!a||a.readyState<1||R.i==null)return;const p=liveAt();let d=Math.abs(PARTS[R.i].start+a.currentTime-p);d=Math.min(d,CFG.duration-d);if(d<=2.5)return;
  if(partAt(p)===R.i)a.currentTime=p-PARTS[R.i].start;else connect()}
-function status(){const s=R.soon?'PRIMERA TRANSMISIÓN · 5:00 PM AST':!R.online?(R.state==='checking'?'CONNECTING':'OFFLINE'):!R.want||R.hold?'ON AIR':R.state==='playing'?'ON AIR · CONNECTED':R.state==='retry'?'RECONNECTING':'CONNECTING';
+function status(){const s=R.soon?'PRIMERA TRANSMISIÓN · 8:30 PM AST':!R.online?(R.state==='checking'?'CONNECTING':'OFFLINE'):!R.want||R.hold?'ON AIR':R.state==='playing'?'ON AIR · CONNECTED':R.state==='retry'?'RECONNECTING':'CONNECTING';
  $('#rstat').textContent=s;R.el.dataset.air=R.online?'1':'0';$('#coverAir').hidden=!R.online;
  $('#tune').hidden=R.want;$('#tune').disabled=!R.online;$('#tune').style.opacity=R.online?1:.35;$('#volbox').hidden=!R.want}
 function nowPlaying(){let k=false,a='',t='';
